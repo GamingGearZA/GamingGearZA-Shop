@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 520" role="img" aria-label="Cable management clips">
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#203349"/><stop offset="1" stop-color="#0a1322"/></linearGradient><linearGradient id="clip" x2="1" y2="1"><stop stop-color="#8ca0b4"/><stop offset=".45" stop-color="#283b52"/><stop offset="1" stop-color="#688099"/></linearGradient><filter id="glow"><feGaussianBlur stdDeviation="12"/></filter></defs>
+<rect width="720" height="520" fill="url(#bg)"/><circle cx="356" cy="246" r="175" fill="#37e7d2" opacity=".06"/>
+<path d="M92 271c65-115 135 90 204-2s135-85 198 5 94 9 132-25" fill="none" stroke="#37e7d2" stroke-width="17" opacity=".18" filter="url(#glow)"/>
+<path d="M92 271c65-115 135 90 204-2s135-85 198 5 94 9 132-25" fill="none" stroke="#43d9c7" stroke-width="10" stroke-linecap="round"/>
+<g transform="translate(157 136) rotate(-13)"><rect x="0" y="0" width="123" height="89" rx="20" fill="url(#clip)" stroke="#9fb4c6" stroke-width="7"/><path d="M36 5v35q0 24 26 24t26-24V5" fill="none" stroke="#111d2c" stroke-width="12" stroke-linecap="round"/><path d="M24 79h75" stroke="#37e7d2" stroke-width="5" opacity=".8"/></g>
+<g transform="translate(326 293) rotate(12)"><rect x="0" y="0" width="123" height="89" rx="20" fill="url(#clip)" stroke="#9fb4c6" stroke-width="7"/><path d="M36 5v35q0 24 26 24t26-24V5" fill="none" stroke="#111d2c" stroke-width="12" stroke-linecap="round"/><path d="M24 79h75" stroke="#c5ff44" stroke-width="5" opacity=".8"/></g>
+<g transform="translate(488 136) rotate(17)"><rect x="0" y="0" width="111" height="81" rx="18" fill="url(#clip)" stroke="#9fb4c6" stroke-width="7"/><path d="M32 5v32q0 22 24 22t24-22V5" fill="none" stroke="#111d2c" stroke-width="11" stroke-linecap="round"/></g>
+<g fill="#c5ff44"><circle cx="121" cy="109" r="4"/><circle cx="592" cy="314" r="5"/><circle cx="250" cy="408" r="4"/><circle cx="541" cy="96" r="3"/></g>
+<text x="42" y="475" fill="#b4c7d6" font-family="Arial,sans-serif" font-size="15" letter-spacing="5">CABLE MANAGEMENT / 10 PIECES</text>
+</svg>

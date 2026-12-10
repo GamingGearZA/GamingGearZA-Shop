@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}Order {{ order['reference'] }} | GamingGearZA{% endblock %}
+{% block content %}
+<section class="simple-page section-shell">
+  <div class="simple-card panel order-status-card">
+    <div class="eyebrow">ORDER STATUS / GAMINGGEARZA</div>
+    {% if order['payment_status'] == 'paid' %}<div class="status-icon">✓</div><h1>ORDER <span>UPDATED.</span></h1>{% elif order['payment_status'] == 'cancelled' %}<div class="status-icon muted">!</div><h1>PAYMENT <span>CANCELLED.</span></h1>{% else %}<div class="status-icon pending">…</div><h1>PAYMENT <span>PENDING.</span></h1>{% endif %}
+    <p>Reference <strong>{{ order['reference'] }}</strong> · {{ order['product_name'] }} × {{ order['quantity'] }}</p>
+    <div class="status-grid">
+      <div><small>PAYMENT</small><strong>{{ order['payment_status']|upper }}</strong></div>
+      <div><small>DELIVERY</small><strong>{{ order['delivery_method'] }}</strong></div>
+      <div><small>TOTAL</small><strong>R{{ order['total_amount'] }}</strong></div>
+      <div><small>FULFILMENT</small><strong>{{ order['fulfilment_status'].replace('_', ' ')|upper }}</strong></div>
+    </div>
+    {% if order['paxi_tracking'] %}<div class="tracking-box"><small>PAXI REFERENCE</small><strong>{{ order['paxi_tracking'] }}</strong><p>{{ order['fulfilment_note'] }}</p></div>{% endif %}
+    {% if order['fulfilment_note'] and not order['paxi_tracking'] %}<div class="notice-box">{{ order['fulfilment_note'] }}</div>{% endif %}
+    {% if order['payment_mode'] == 'demo' %}<div class="demo-banner"><span>DEMO ORDER</span> No money was collected. Any DEMO-PAXI reference is not real tracking and no parcel was booked.</div>{% endif %}
+    <a href="{{ url_for('home') }}" class="btn btn-primary">BACK TO SHOP <span>↗</span></a>
+  </div>
+</section>
+{% endblock %}

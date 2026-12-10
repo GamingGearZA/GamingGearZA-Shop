@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}Demo Payment | GamingGearZA{% endblock %}
+{% block content %}
+<section class="simple-page section-shell">
+  <div class="simple-card panel">
+    <div class="demo-stamp">TEST CHECKOUT</div>
+    <div class="eyebrow">PAYMENT SIMULATOR</div>
+    <h1>DEMO <span>PAYMENT.</span></h1>
+    <p>This screen simulates a successful payment so you can test the order flow. It does not connect to a bank or transfer money.</p>
+    <div class="demo-order-line"><span>Order reference</span><b>{{ order['reference'] }}</b></div>
+    <div class="demo-order-line"><span>Product</span><b>{{ order['product_name'] }} × {{ order['quantity'] }}</b></div>
+    <div class="demo-order-line"><span>Delivery</span><b>{{ order['delivery_method'] }}</b></div>
+    <div class="demo-order-total"><span>TEST TOTAL</span><strong>R{{ order['total_amount'] }}</strong></div>
+    {% if order['payment_status'] == 'paid' %}
+      <div class="success-note">This demo order has already been marked as paid.</div>
+      <a class="btn btn-primary" href="{{ url_for('order_status', reference=order['reference']) }}">VIEW ORDER STATUS →</a>
+    {% else %}
+      <form method="post" action="{{ url_for('complete_demo_payment', reference=order['reference']) }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <button class="btn btn-primary full-width" type="submit">SIMULATE PAYMENT SUCCESS <span>✓</span></button>
+      </form>
+      <small class="demo-legal">Test only · No funds are collected</small>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

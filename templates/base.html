@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf-token" content="{{ csrf_token }}">
+  <meta name="theme-color" content="#080d18">
+  <title>{% block title %}GamingGearZA | Level up your setup{% endblock %}</title>
+  <meta name="description" content="GamingGearZA — desk upgrades, gaming accessories and setup essentials in South Africa.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <div class="top-strip">CAPE TOWN, SOUTH AFRICA <span>•</span> LEVEL UP YOUR SETUP</div>
+  <header class="site-header">
+    <a class="brand" href="{{ url_for('home') }}" aria-label="GamingGearZA home">
+      <span class="brand-mark">G<span>Z</span></span>
+      <span class="brand-name">GAMINGGEAR<span>ZA</span></span>
+    </a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="{{ url_for('home') }}#shop">Shop</a>
+      <a href="{{ url_for('home') }}#delivery">Delivery</a>
+      <a href="{{ url_for('home') }}#about">About</a>
+    </nav>
+    <a class="nav-owner" href="{{ url_for('admin') }}">OWNER <span>↗</span></a>
+  </header>
+
+  <main>{% block content %}{% endblock %}</main>
+
+  <footer class="site-footer">
+    <div class="footer-brand">GAMINGGEAR<span>ZA</span></div>
+    <p>Build your space. Play your way.</p>
+    <small>© {{ year }} GamingGearZA by Inomtha. Product and delivery availability must be confirmed before live sales.</small>
+  </footer>
+
+  <section class="chat-widget" aria-label="GamingGearZA shop assistant">
+    <button class="chat-toggle" id="chatToggle" aria-expanded="false" aria-controls="chatPanel">
+      <span class="chat-bot-icon">✦</span><span>ASK GEAR AI</span><span class="chat-dot"></span>
+    </button>
+    <div class="chat-panel" id="chatPanel" hidden>
+      <div class="chat-head">
+        <div class="chat-avatar">GZ</div>
+        <div><strong>Gear Assistant</strong><small><i></i> Usually replies instantly</small></div>
+        <button class="chat-close" id="chatClose" aria-label="Close chat">×</button>
+      </div>
+      <div class="chat-messages" id="chatMessages" aria-live="polite">
+        <div class="chat-bubble assistant">Yo! 👋 Ask me about product prices, ordering or delivery.</div>
+      </div>
+      <form class="chat-form" id="chatForm">
+        <input id="chatInput" maxlength="500" placeholder="Ask about the gear..." autocomplete="off" aria-label="Your question">
+        <button type="submit" aria-label="Send message">➤</button>
+      </form>
+      <div class="chat-footnote">Shop assistant · Check live availability before paying</div>
+    </div>
+  </section>
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

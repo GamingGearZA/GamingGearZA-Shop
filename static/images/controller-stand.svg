@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 520" role="img" aria-label="Phone and controller stand">
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#1c3144"/><stop offset="1" stop-color="#0b1221"/></linearGradient><linearGradient id="metal" x2="1" y2="1"><stop stop-color="#647c94"/><stop offset=".45" stop-color="#1d3147"/><stop offset="1" stop-color="#7e95a9"/></linearGradient><filter id="shadow"><feGaussianBlur stdDeviation="17"/></filter></defs>
+<rect width="720" height="520" fill="url(#bg)"/><ellipse cx="358" cy="414" rx="204" ry="28" fill="#000" opacity=".45" filter="url(#shadow)"/>
+<path d="M275 374 329 155q6-22 28-22h23q23 0 27 22l42 219" fill="none" stroke="url(#metal)" stroke-width="29" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M242 378h241q20 0 20 17v15H222v-15q0-17 20-17Z" fill="#253c53" stroke="#91a9bd" stroke-width="7"/>
+<path d="M308 138q0-17 17-17h78q17 0 17 17v7H308Z" fill="#0b1726" stroke="#a4b9ca" stroke-width="7"/>
+<rect x="321" y="64" width="85" height="160" rx="15" fill="#08111d" stroke="#7b94ad" stroke-width="8" transform="rotate(-10 363 144)"/><rect x="333" y="79" width="61" height="127" rx="7" fill="#153c4c" transform="rotate(-10 363 144)"/><circle cx="364" cy="193" r="4" fill="#39ead4"/>
+<path d="M184 323q-4-34 28-43l32-9q18-5 29 11l14 21q8 13-5 25l-17 16q-18 18-39 8l-29-13q-11-5-13-16Z" fill="#15273b" stroke="#9ab0c3" stroke-width="7"/><path d="M212 308h31m-15-15v30" stroke="#c7ff49" stroke-width="6" stroke-linecap="round"/><circle cx="262" cy="307" r="5" fill="#37e7d2"/><circle cx="277" cy="318" r="5" fill="#ff9f52"/>
+<circle cx="530" cy="106" r="3" fill="#c5ff44"/><circle cx="570" cy="150" r="5" fill="#37e7d2"/><circle cx="153" cy="181" r="4" fill="#37e7d2"/>
+<text x="42" y="475" fill="#b4c7d6" font-family="Arial,sans-serif" font-size="15" letter-spacing="5">PHONE / CONTROLLER STAND</text>
+</svg>

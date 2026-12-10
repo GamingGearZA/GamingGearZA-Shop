@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}Owner Login | GamingGearZA{% endblock %}
+{% block content %}
+<section class="simple-page section-shell">
+  <div class="simple-card panel login-card">
+    <div class="eyebrow">PRIVATE AREA / OWNER ACCESS</div><h1>OWNER <span>LOGIN.</span></h1>
+    {% if setup_error %}<div class="notice-box">{{ setup_error }}</div>{% endif %}
+    {% if error %}<div class="error-box">{{ error }}</div>{% endif %}
+    <form method="post" action="{{ url_for('admin_login') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <label>Dashboard password<input type="password" name="password" autocomplete="current-password" required></label>
+      <button class="btn btn-primary full-width" type="submit">OPEN DASHBOARD →</button>
+    </form>
+    <small class="demo-legal">Keep your admin password private. Never share it in chat or customer messages.</small>
+  </div>
+</section>
+{% endblock %}

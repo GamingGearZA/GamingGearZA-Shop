@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block title %}Checkout | GamingGearZA{% endblock %}
+{% block content %}
+<section class="checkout-shell section-shell">
+  <a href="{{ url_for('home') }}#shop" class="back-link">← BACK TO SHOP</a>
+  <div class="checkout-heading"><div class="eyebrow">SECURE CHECKOUT / GAMINGGEARZA</div><h1>LOCK IN YOUR <span>GEAR.</span></h1><p>Enter your contact details and choose a delivery option.</p></div>
+  {% if demo %}<div class="demo-banner"><span>DEMO MODE</span> Test orders only. No money is collected and no actual PAXI parcel is booked.</div>{% endif %}
+  <div class="checkout-layout">
+    <form class="checkout-form panel" id="checkoutForm" data-product-id="{{ product.id }}">
+      <div class="form-section-title"><span>01</span><div><h2>YOUR DETAILS</h2><p>We use these details for order updates.</p></div></div>
+      <label>Full name<input type="text" name="customer_name" maxlength="100" placeholder="e.g. Alex Mokoena" required></label>
+      <div class="form-two-col">
+        <label>Phone number<input type="tel" name="customer_phone" maxlength="20" placeholder="082 123 4567" required></label>
+        <label>Email address<input type="email" name="customer_email" maxlength="120" placeholder="you@example.com" required></label>
+      </div>
+      <div class="form-divider"></div>
+      <div class="form-section-title"><span>02</span><div><h2>DELIVERY METHOD</h2><p>Choose how your order should get to you.</p></div></div>
+      <div class="shipping-options">
+        <label class="shipping-card"><input type="radio" name="delivery_method" value="PAXI Pep" checked><span class="radio-ui"></span><span class="shipping-logo">P</span><span class="shipping-text"><strong>PAXI Pep</strong><small>3–5 working days · Demo only until API approval</small></span><b>R60</b></label>
+        <label class="shipping-card"><input type="radio" name="delivery_method" value="Takealot Delivery"><span class="radio-ui"></span><span class="shipping-logo takealot-icon">T</span><span class="shipping-text"><strong>Takealot Delivery</strong><small>2–4 days · Supplier fulfilment not connected</small></span><b>R80</b></label>
+      </div>
+      <label id="pepStoreWrap">PAXI Pep collection point<input type="text" name="pep_store" id="pepStore" maxlength="160" placeholder="Enter your preferred PAXI / Pep point" required><small class="field-hint">Choose a PAXI point before a real order. Location selection is not connected in this demo.</small></label>
+      <div class="form-divider"></div>
+      <div class="form-section-title"><span>03</span><div><h2>QUANTITY</h2><p>Maximum 5 per order.</p></div></div>
+      <label class="quantity-label">Quantity<select name="quantity" id="quantity"><option value="1">1 item</option><option value="2">2 items</option><option value="3">3 items</option><option value="4">4 items</option><option value="5">5 items</option></select></label>
+      <div class="checkout-consent">By continuing, you confirm these are your details. Do not submit someone else's personal or payment information.</div>
+      <button class="btn btn-primary checkout-submit" type="submit" id="checkoutSubmit">CONTINUE TO PAYMENT <span>→</span></button>
+      <p class="checkout-error" id="checkoutError" role="alert"></p>
+    </form>
+
+    <aside class="order-summary panel">
+      <div class="summary-title"><span>YOUR ORDER</span><span class="summary-lock">✦</span></div>
+      <div class="summary-product"><img src="{{ url_for('static', filename='images/' + product.image) }}" alt="{{ product.name }}"><div><strong>{{ product.name }}</strong><small>GamingGearZA / Accessories</small><b>R{{ product.price }}</b></div></div>
+      <div class="summary-line"><span>Item price</span><b id="itemPrice" data-price="{{ product.price }}">R{{ product.price }}</b></div>
+      <div class="summary-line"><span>Delivery</span><b id="shippingPrice">R60</b></div>
+      <div class="summary-line"><span>Quantity</span><b id="summaryQuantity">1</b></div>
+      <div class="summary-total"><span>TOTAL</span><strong id="orderTotal">R{{ product.price + 60 }}</strong></div>
+      <div class="summary-foot"><span>✦</span> Payment is handled by PayFast when live mode is enabled. Demo mode never charges money.</div>
+    </aside>
+  </div>
+</section>
+{% endblock %}

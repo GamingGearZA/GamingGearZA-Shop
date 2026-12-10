@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+{% block title %}GamingGearZA | Gaming setup essentials{% endblock %}
+{% block content %}
+<section class="hero-wrap">
+  <div class="hero-grid-lines"></div>
+  <div class="hero-content">
+    <div class="eyebrow"><span class="pulse"></span> YOUR SETUP. YOUR RULES.</div>
+    <h1>LEVEL UP<br>YOUR <span>SPACE.</span></h1>
+    <p class="hero-copy">Small upgrades. Big gaming energy. Find the desk accessories that make your setup feel like yours.</p>
+    <div class="hero-actions">
+      <a href="#shop" class="btn btn-primary">EXPLORE THE GEAR <span>↘</span></a>
+      <div class="hero-proof"><span class="proof-stars">✦ ✦ ✦</span><small>MADE FOR YOUR SETUP</small></div>
+    </div>
+    <div class="hero-mini-stats">
+      <div><strong>04</strong><small>GEAR PICKS</small></div>
+      <div><strong>ZA</strong><small>LOCAL VIBES</small></div>
+      <div><strong>GG</strong><small>GOOD GAME</small></div>
+    </div>
+  </div>
+  <div class="hero-art" aria-label="Illustration of a gaming desk setup">
+    <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+    <div class="hero-glow"></div>
+    <div class="hero-monitor"><div class="monitor-screen"><span class="screen-cross">✦</span><span class="screen-word">GAME<br>ON<span>.</span></span><div class="screen-line"></div></div><div class="monitor-stand"></div></div>
+    <div class="hero-keyboard"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    <div class="hero-plant">✳</div>
+    <div class="hero-art-label">GAMINGGEARZA <span>EST. 2026</span></div>
+  </div>
+  <div class="hero-bottom-label">SCROLL TO EXPLORE <span>↓</span></div>
+</section>
+
+<section class="shop-section section-shell" id="shop">
+  <div class="section-heading">
+    <div><div class="eyebrow">THE GEAR DROP / 001</div><h2>UPGRADE YOUR <span>LOADOUT.</span></h2></div>
+    <p>Four desk essentials to get your setup looking clean. Pick your next upgrade.</p>
+  </div>
+  {% if demo %}<div class="demo-banner"><span>DEMO STORE</span> Checkout is in test mode. No real payments are taken and demo parcel references are not courier tracking numbers.</div>{% endif %}
+  <div class="product-grid">
+    {% for p in products %}
+    <article class="product-card">
+      <a class="product-image" href="{{ url_for('checkout', product=p.id) }}" aria-label="View {{ p.name }}">
+        <span class="product-tag">{{ p.tag }}</span>
+        <img src="{{ url_for('static', filename='images/' + p.image) }}" alt="Illustration of {{ p.name }}" loading="lazy">
+        <span class="image-plus">↗</span>
+      </a>
+      <div class="product-info">
+        <div class="product-category">GAMINGGEARZA / ACCESSORIES</div>
+        <h3>{{ p.name }}</h3>
+        <p>{{ p.description }}</p>
+        <div class="product-buy-row"><strong>R{{ p.price }}</strong><a href="{{ url_for('checkout', product=p.id) }}" class="buy-button">BUY NOW <span>→</span></a></div>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="delivery-band" id="delivery">
+  <div class="section-shell delivery-inner">
+    <div><div class="eyebrow">DELIVERY OPTIONS</div><h2>YOUR GEAR,<br><span>YOUR WAY.</span></h2></div>
+    <div class="delivery-option"><div class="delivery-icon">P</div><div><strong>PAXI Pep</strong><small>Displayed estimate: 3–5 working days</small></div><b>R60</b></div>
+    <div class="delivery-option"><div class="delivery-icon takealot-icon">T</div><div><strong>Takealot Delivery</strong><small>Displayed estimate: 2–4 working days</small></div><b>R80</b></div>
+    <p class="delivery-note">Delivery estimates are not live courier promises. Real PAXI parcel booking and supplier fulfilment must be activated before accepting live orders.</p>
+  </div>
+</section>
+
+<section class="about-section section-shell" id="about">
+  <div class="about-mark">GZ<span>✦</span></div>
+  <div><div class="eyebrow">THE GAMINGGEARZA VIBE</div><h2>BUILT FOR THE<br><span>SETUP CULTURE.</span></h2><p>GamingGearZA is a Cape Town gaming-accessories storefront concept focused on practical upgrades for your desk, phone and controller setup.</p></div>
+  <a href="#shop" class="text-link">FIND YOUR NEXT UPGRADE <span>↗</span></a>
+</section>
+{% endblock %}

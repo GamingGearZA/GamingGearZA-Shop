@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 520" role="img" aria-label="RGB LED strip lights">
+<defs>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#18384a"/><stop offset="1" stop-color="#0c1424"/></linearGradient>
+ <linearGradient id="strip" x2="1"><stop stop-color="#34e8d2"/><stop offset=".5" stop-color="#abff51"/><stop offset="1" stop-color="#9a65ff"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="11"/></filter>
+</defs>
+<rect width="720" height="520" fill="url(#bg)"/>
+<circle cx="362" cy="252" r="196" fill="#37e7d2" opacity=".09"/>
+<path d="M183 266c0-76 63-139 139-139h75c78 0 141 64 141 141s-63 140-141 140H324c-78 0-141-64-141-142Z" fill="none" stroke="url(#strip)" stroke-width="34" stroke-linecap="round" filter="url(#glow)" opacity=".75"/>
+<path d="M183 266c0-76 63-139 139-139h75c78 0 141 64 141 141s-63 140-141 140H324c-78 0-141-64-141-142Z" fill="none" stroke="#0a1524" stroke-width="28" stroke-linecap="round"/>
+<path d="M183 266c0-76 63-139 139-139h75c78 0 141 64 141 141s-63 140-141 140H324c-78 0-141-64-141-142Z" fill="none" stroke="url(#strip)" stroke-width="13" stroke-linecap="round"/>
+<g fill="#e9fff9"><circle cx="245" cy="154" r="6"/><circle cx="300" cy="129" r="6"/><circle cx="360" cy="127" r="6"/><circle cx="421" cy="143" r="6"/><circle cx="479" cy="191" r="6"/><circle cx="512" cy="253" r="6"/><circle cx="497" cy="316" r="6"/><circle cx="450" cy="366" r="6"/><circle cx="386" cy="394" r="6"/><circle cx="320" cy="385" r="6"/><circle cx="253" cy="344" r="6"/></g>
+<path d="M538 266h48v50h-48" fill="none" stroke="#d5e8f4" stroke-width="9" stroke-linejoin="round"/><rect x="580" y="271" width="47" height="40" rx="5" fill="#172b40" stroke="#d5e8f4" stroke-width="5"/>
+<text x="42" y="475" fill="#b4c7d6" font-family="Arial,sans-serif" font-size="15" letter-spacing="5">RGB FLEX LIGHTING / 2 METRE</text>
+</svg>
